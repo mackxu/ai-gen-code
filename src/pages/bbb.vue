@@ -1,88 +1,3 @@
-<script setup lang="ts">
-import { ref } from 'vue';
-
-// 搜索关键词
-const searchValue = ref('');
-
-// 侧边栏当前选中项
-const activeCategory = ref(1);
-
-// 分类数据
-const categories = [
-  { title: '全部', badge: '' },
-  { title: '常用服务', badge: '3' },
-  { title: '新品', badge: '' },
-  { title: '热卖', badge: '' },
-  { title: '养发', badge: '' },
-  { title: '护发', badge: '2' },
-  { title: '护理头皮', badge: '' },
-  { title: '精油', badge: '' },
-];
-
-// 商品列表数据
-const products = ref([
-  {
-    id: 1,
-    title: '水肌美玻尿酸补水保湿...',
-    desc: '常规型',
-    price: '29.90',
-    type: 'add',
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 2,
-    title: '女士一次性造型',
-    desc: '常规型',
-    price: '59.90-129.90',
-    type: 'spec',
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 3,
-    title: '精品男士脸部护肤',
-    desc: '常规型',
-    price: '49.90-128.90',
-    type: 'spec',
-    badge: '2',
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 4,
-    title: '洗发、自助吹发',
-    desc: '常规型',
-    price: '39.00',
-    type: 'stepper',
-    count: 1,
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 5,
-    title: '头发精品护理',
-    desc: '常规型',
-    price: '99.00',
-    type: 'add',
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 6,
-    title: '男士头皮按摩',
-    desc: '常规型',
-    price: '49.00-99.00',
-    type: 'spec',
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-  {
-    id: 7,
-    title: '总监洗剪吹',
-    desc: '常规型',
-    price: '149.00',
-    type: 'stepper',
-    count: 1,
-    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
-  },
-]);
-</script>
-
 <template>
   <div class="flex flex-col h-screen overflow-hidden bg-white">
     <!-- 顶部搜索栏 -->
@@ -195,8 +110,93 @@ const products = ref([
   </div>
 </template>
 
+<script setup lang="ts">
+import { ref } from 'vue';
+
+// 搜索关键词
+const searchValue = ref('');
+
+// 侧边栏当前选中项
+const activeCategory = ref(1);
+
+// 分类数据
+const categories = [
+  { title: '全部', badge: '' },
+  { title: '常用服务', badge: '3' },
+  { title: '新品', badge: '' },
+  { title: '热卖', badge: '' },
+  { title: '养发', badge: '' },
+  { title: '护发', badge: '2' },
+  { title: '护理头皮', badge: '' },
+  { title: '精油', badge: '' },
+];
+
+// 商品列表数据
+const products = ref([
+  {
+    id: 1,
+    title: '水肌美玻尿酸补水保湿...',
+    desc: '常规型',
+    price: '29.90',
+    type: 'add',
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 2,
+    title: '女士一次性造型',
+    desc: '常规型',
+    price: '59.90-129.90',
+    type: 'spec',
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 3,
+    title: '精品男士脸部护肤',
+    desc: '常规型',
+    price: '49.90-128.90',
+    type: 'spec',
+    badge: '2',
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 4,
+    title: '洗发、自助吹发',
+    desc: '常规型',
+    price: '39.00',
+    type: 'stepper',
+    count: 1,
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 5,
+    title: '头发精品护理',
+    desc: '常规型',
+    price: '99.00',
+    type: 'add',
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 6,
+    title: '男士头皮按摩',
+    desc: '常规型',
+    price: '49.00-99.00',
+    type: 'spec',
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+  {
+    id: 7,
+    title: '总监洗剪吹',
+    desc: '常规型',
+    price: '149.00',
+    type: 'stepper',
+    count: 1,
+    image: 'https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg',
+  },
+]);
+</script>
+
 <style scoped>
-/* 覆盖 Vant 侧边栏选中样式 - 使用标准 CSS 以避免 Tailwind v4 @apply 编译限制 */
+/* 覆盖 Vant 侧边栏选中样式 - 使用 standard CSS 以避免 Tailwind v4 @apply 编译限制 */
 :deep(.van-sidebar-item--select) {
   color: #8c66ff;
   font-weight: 700;

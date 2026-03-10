@@ -1,3 +1,90 @@
+<template>
+  <div class="min-h-screen relative pb-safe overflow-x-hidden page-bg">
+    <!-- Navbar -->
+    <van-nav-bar
+      title="员工业绩"
+      left-arrow
+      @click-left="onClickLeft"
+      fixed
+      placeholder
+      :border="false"
+      class="nav-transparent"
+    />
+
+    <main class="relative z-10 p-3 flex flex-col gap-2">
+      <!-- Employee Info Card -->
+      <div class="bg-white rounded-lg p-3 flex flex-col gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <img :src="employee.avatar" alt="Avatar" class="w-12 h-12 rounded-full object-cover" />
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1">
+              <span class="text-base font-medium text-[#1a1d1e]">{{ employee.name }}</span>
+              <span class="bg-[#f2eeff] text-[#8459ff] text-xs px-1.5 py-0.5 rounded-[4px]">
+                {{ employee.title }}
+              </span>
+            </div>
+            <span class="text-sm text-[#1a1d1e]">{{ employee.phone }}</span>
+          </div>
+        </div>
+        
+        <div class="flex gap-2">
+          <div class="flex-1 bg-[#fafafa] p-3 rounded-[4px] flex flex-col gap-1">
+            <span class="text-sm text-[#414243]">业绩(元)</span>
+            <span class="text-xl font-medium text-[#1a1d1e]">{{ employee.performance }}</span>
+          </div>
+          <div class="flex-1 bg-[#fafafa] p-3 rounded-[4px] flex flex-col gap-1">
+            <span class="text-sm text-[#414243]">提成(元)</span>
+            <span class="text-xl font-medium text-[#1a1d1e]">{{ employee.commission }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Card -->
+      <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+        <van-tabs 
+          v-model:active="activeTab" 
+          color="#8459FF" 
+          title-active-color="#1a1d1e"
+          :lazy-render="false"
+          @click-tab="onTabClick"
+          class="custom-tabs"
+        >
+          <van-tab title="业绩分类">
+            <div class="p-4 text-center text-gray-400 text-sm">
+              业绩分类暂无数据
+            </div>
+          </van-tab>
+          <van-tab title="提成分类">
+            <div class="flex flex-col">
+              <!-- Donut Chart -->
+              <div class="h-[214px] w-full flex items-center justify-center">
+                <div ref="chartRef" class="w-full h-full"></div>
+              </div>
+
+              <!-- Details Grid -->
+              <div class="grid grid-cols-2 border-t-[0.5px] border-[#eaecee]">
+                <div 
+                  v-for="(item, index) in commissionItems" 
+                  :key="index"
+                  class="px-3 py-[12px] flex flex-col gap-[6px] border-b-[0.5px] border-[#eaecee]"
+                  :class="[
+                    index % 2 === 0 ? 'border-r-[0.5px]' : ''
+                  ]"
+                >
+                  <span class="text-[12px] leading-[16px] text-[#414243]">{{ item.label }}</span>
+                  <span class="text-[18px] leading-[26px] font-medium text-[#1a1d1e]">{{ item.value }}</span>
+                </div>
+                <!-- Empty cell to fill grid -->
+                <div v-if="commissionItems.length % 2 !== 0" class="px-3 py-[12px] border-b-[0.5px] border-[#eaecee]"></div>
+              </div>
+            </div>
+          </van-tab>
+        </van-tabs>
+      </div>
+    </main>
+  </div>
+</template>
+
 <script setup lang="ts">
 import { ref, shallowRef, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import * as echarts from 'echarts';
@@ -112,93 +199,6 @@ const onClickLeft = () => {
   history.back();
 };
 </script>
-
-<template>
-  <div class="min-h-screen relative pb-safe overflow-x-hidden page-bg">
-    <!-- Navbar -->
-    <van-nav-bar
-      title="员工业绩"
-      left-arrow
-      @click-left="onClickLeft"
-      fixed
-      placeholder
-      :border="false"
-      class="nav-transparent"
-    />
-
-    <main class="relative z-10 p-3 flex flex-col gap-2">
-      <!-- Employee Info Card -->
-      <div class="bg-white rounded-lg p-3 flex flex-col gap-3 shadow-sm">
-        <div class="flex items-center gap-3">
-          <img :src="employee.avatar" alt="Avatar" class="w-12 h-12 rounded-full object-cover" />
-          <div class="flex flex-col gap-1">
-            <div class="flex items-center gap-1">
-              <span class="text-base font-medium text-[#1a1d1e]">{{ employee.name }}</span>
-              <span class="bg-[#f2eeff] text-[#8459ff] text-xs px-1.5 py-0.5 rounded-[4px]">
-                {{ employee.title }}
-              </span>
-            </div>
-            <span class="text-sm text-[#1a1d1e]">{{ employee.phone }}</span>
-          </div>
-        </div>
-        
-        <div class="flex gap-2">
-          <div class="flex-1 bg-[#fafafa] p-3 rounded-[4px] flex flex-col gap-1">
-            <span class="text-sm text-[#414243]">业绩(元)</span>
-            <span class="text-xl font-medium text-[#1a1d1e]">{{ employee.performance }}</span>
-          </div>
-          <div class="flex-1 bg-[#fafafa] p-3 rounded-[4px] flex flex-col gap-1">
-            <span class="text-sm text-[#414243]">提成(元)</span>
-            <span class="text-xl font-medium text-[#1a1d1e]">{{ employee.commission }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabs Card -->
-      <div class="bg-white rounded-lg overflow-hidden shadow-sm">
-        <van-tabs 
-          v-model:active="activeTab" 
-          color="#8459FF" 
-          title-active-color="#1a1d1e"
-          :lazy-render="false"
-          @click-tab="onTabClick"
-          class="custom-tabs"
-        >
-          <van-tab title="业绩分类">
-            <div class="p-4 text-center text-gray-400 text-sm">
-              业绩分类暂无数据
-            </div>
-          </van-tab>
-          <van-tab title="提成分类">
-            <div class="flex flex-col">
-              <!-- Donut Chart -->
-              <div class="h-[214px] w-full flex items-center justify-center">
-                <div ref="chartRef" class="w-full h-full"></div>
-              </div>
-
-              <!-- Details Grid -->
-              <div class="grid grid-cols-2 border-t-[0.5px] border-[#eaecee]">
-                <div 
-                  v-for="(item, index) in commissionItems" 
-                  :key="index"
-                  class="px-3 py-[12px] flex flex-col gap-[6px] border-b-[0.5px] border-[#eaecee]"
-                  :class="[
-                    index % 2 === 0 ? 'border-r-[0.5px]' : ''
-                  ]"
-                >
-                  <span class="text-[12px] leading-[16px] text-[#414243]">{{ item.label }}</span>
-                  <span class="text-[18px] leading-[26px] font-medium text-[#1a1d1e]">{{ item.value }}</span>
-                </div>
-                <!-- Empty cell to fill grid -->
-                <div v-if="commissionItems.length % 2 !== 0" class="px-3 py-[12px] border-b-[0.5px] border-[#eaecee]"></div>
-              </div>
-            </div>
-          </van-tab>
-        </van-tabs>
-      </div>
-    </main>
-  </div>
-</template>
 
 <style scoped>
 .page-bg {

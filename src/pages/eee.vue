@@ -1,3 +1,154 @@
+<template>
+  <div class="min-h-screen bg-[#F6F8FA] pb-10">
+    <van-nav-bar title="数据中心" left-arrow fixed placeholder />
+
+    <main class="p-3 flex flex-col gap-3">
+      <!-- Customer Overview -->
+      <section class="bg-white rounded-lg p-3">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-medium text-[#1A1D1E]">客户总览</h2>
+          <div class="flex items-center text-sm text-[#8A8C8E]">全部指标 <van-icon name="arrow" /></div>
+        </div>
+
+        <!-- Horizontal Scrolling Area -->
+        <div ref="overviewScrollRef" class="overflow-x-auto no-scrollbar mb-2" @scroll="handleOverviewScroll">
+          <div class="flex flex-col gap-2 w-max pb-1">
+            <div class="flex gap-2">
+              <div
+                v-for="(item, index) in overviewData.slice(0, 3)"
+                :key="'r1-' + index"
+                class="w-[148px] p-2 rounded-md border-[0.5px] border-solid"
+                :class="index === 0 ? 'bg-[#F8F5FF] border-[#8459FF]' : 'bg-[#FAFAFA] border-transparent'"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-[#414243]">{{ item.label }}</span>
+                  <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
+                </div>
+                <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
+                <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
+                  较前7日
+                  <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
+                    <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <div
+                v-for="(item, index) in overviewData.slice(3)"
+                :key="'r2-' + index"
+                class="w-[148px] p-2 rounded-md border-[0.5px] border-solid bg-[#FAFAFA] border-transparent"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm text-[#414243]">{{ item.label }}</span>
+                  <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
+                </div>
+                <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
+                <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
+                  较前7日
+                  <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
+                    <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="flex justify-center gap-[4px] mb-4 h-[6px] items-center">
+          <div
+            class="h-[6px] rounded-full transition-all duration-300"
+            :class="scrollProgress < 0.5 ? 'w-[20px] bg-[#8459FF]' : 'w-[6px] bg-[#D7C9FF]'"
+          ></div>
+          <div
+            class="h-[6px] rounded-full transition-all duration-300"
+            :class="scrollProgress >= 0.5 ? 'w-[20px] bg-[#8459FF]' : 'w-[6px] bg-[#D7C9FF]'"
+          ></div>
+        </div>
+
+        <!-- Tabs & Chart -->
+        <div class="flex gap-2 mb-4">
+          <van-button class="!h-auto !px-4 !py-1.5 !text-xs !rounded !bg-[#F8F8F8] !text-[#1A1D1E] !border-none">客户总数</van-button>
+          <van-button class="!h-auto !px-4 !py-1.5 !text-xs !rounded !bg-[#F2EEFF] !text-[#8459FF] !border-[0.5px] !border-solid !border-[#8459FF]">
+            持卡/非持卡
+          </van-button>
+        </div>
+        <div ref="barChartRef" class="w-full h-40"></div>
+      </section>
+
+      <!-- Customer Analysis -->
+      <section class="bg-white rounded-lg p-3">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-medium text-[#1A1D1E]">客户成交</h2>
+        </div>
+
+        <div class="bg-[#F6F6F6] p-0.5 rounded-md flex mb-3">
+          <van-button
+            v-for="(name, i) in ['客户消费', '开卡充值']"
+            :key="i"
+            @click="activeSegment = i"
+            class="!flex-1 !h-auto !py-1 !text-sm !rounded transition-all !border-none"
+            :class="activeSegment === i ? '!bg-white shadow-sm font-medium !text-[#1A1D1E]' : '!bg-transparent !text-[#414243]'"
+          >
+            {{ name }}
+          </van-button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <div
+            v-for="(item, index) in analysisData"
+            :key="index"
+            class="p-2 rounded-md border-[0.5px] border-solid"
+            :class="index === 0 ? 'bg-[#F8F5FF] border-[#8459FF]' : 'bg-[#FAFAFA] border-transparent'"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm text-[#414243]">{{ item.label }}</span>
+              <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
+            </div>
+            <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
+            <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
+              较前7日
+              <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
+                <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <van-button class="!h-auto !px-4 !py-1.5 !text-sm !rounded !bg-[#F2EEFF] !text-[#8459FF] !border-[0.5px] !border-solid !border-[#8459FF]">
+            成交金额
+          </van-button>
+          <van-button class="!h-auto !px-4 !py-1.5 !text-sm !rounded !bg-[#F6F8FA] !text-[#1A1D1E] !border-none">是否首次</van-button>
+        </div>
+        <div ref="lineChartRef" class="w-full h-52"></div>
+      </section>
+
+      <!-- Distribution Charts -->
+      <section class="flex flex-col gap-3">
+        <!-- Customer Source Channel -->
+        <div class="bg-white rounded-lg p-3">
+          <div class="flex items-center gap-1 mb-4">
+            <h2 class="text-lg font-medium text-[#1A1D1E]">客户来源渠道占比</h2>
+            <van-icon name="question-o" class="text-[#BCBEC0] text-sm" />
+          </div>
+          <div ref="donutChart1Ref" class="w-full h-52"></div>
+        </div>
+
+        <!-- Customer Type Share -->
+        <div class="bg-white rounded-lg p-3">
+          <div class="flex items-center gap-1 mb-4">
+            <h2 class="text-lg font-medium text-[#1A1D1E]">成交客户类型占比</h2>
+            <van-icon name="question-o" class="text-[#BCBEC0] text-sm" />
+          </div>
+          <div ref="donutChart2Ref" class="w-full h-52"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</template>
+
 <script setup lang="ts">
 import { ref, shallowRef, onMounted, onUnmounted, nextTick } from 'vue';
 import * as echarts from 'echarts';
@@ -239,157 +390,6 @@ const analysisData = [
   { label: '客单价(元)', value: '69', trend: '-2.54%', up: false },
 ];
 </script>
-
-<template>
-  <div class="min-h-screen bg-[#F6F8FA] pb-10">
-    <van-nav-bar title="数据中心" left-arrow fixed placeholder />
-
-    <main class="p-3 flex flex-col gap-3">
-      <!-- Customer Overview -->
-      <section class="bg-white rounded-lg p-3">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-lg font-medium text-[#1A1D1E]">客户总览</h2>
-          <div class="flex items-center text-sm text-[#8A8C8E]">全部指标 <van-icon name="arrow" /></div>
-        </div>
-
-        <!-- Horizontal Scrolling Area -->
-        <div ref="overviewScrollRef" class="overflow-x-auto no-scrollbar mb-2" @scroll="handleOverviewScroll">
-          <div class="flex flex-col gap-2 w-max pb-1">
-            <div class="flex gap-2">
-              <div
-                v-for="(item, index) in overviewData.slice(0, 3)"
-                :key="'r1-' + index"
-                class="w-[148px] p-2 rounded-md border-[0.5px] border-solid"
-                :class="index === 0 ? 'bg-[#F8F5FF] border-[#8459FF]' : 'bg-[#FAFAFA] border-transparent'"
-              >
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-sm text-[#414243]">{{ item.label }}</span>
-                  <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
-                </div>
-                <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
-                <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
-                  较前7日
-                  <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
-                    <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <div
-                v-for="(item, index) in overviewData.slice(3)"
-                :key="'r2-' + index"
-                class="w-[148px] p-2 rounded-md border-[0.5px] border-solid bg-[#FAFAFA] border-transparent"
-              >
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-sm text-[#414243]">{{ item.label }}</span>
-                  <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
-                </div>
-                <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
-                <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
-                  较前7日
-                  <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
-                    <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="flex justify-center gap-[4px] mb-4 h-[6px] items-center">
-          <div
-            class="h-[6px] rounded-full transition-all duration-300"
-            :class="scrollProgress < 0.5 ? 'w-[20px] bg-[#8459FF]' : 'w-[6px] bg-[#D7C9FF]'"
-          ></div>
-          <div
-            class="h-[6px] rounded-full transition-all duration-300"
-            :class="scrollProgress >= 0.5 ? 'w-[20px] bg-[#8459FF]' : 'w-[6px] bg-[#D7C9FF]'"
-          ></div>
-        </div>
-
-        <!-- Tabs & Chart -->
-        <div class="flex gap-2 mb-4">
-          <van-button class="!h-auto !px-4 !py-1.5 !text-xs !rounded !bg-[#F8F8F8] !text-[#1A1D1E] !border-none">客户总数</van-button>
-          <van-button class="!h-auto !px-4 !py-1.5 !text-xs !rounded !bg-[#F2EEFF] !text-[#8459FF] !border-[0.5px] !border-solid !border-[#8459FF]">
-            持卡/非持卡
-          </van-button>
-        </div>
-        <div ref="barChartRef" class="w-full h-40"></div>
-      </section>
-
-      <!-- Customer Analysis -->
-      <section class="bg-white rounded-lg p-3">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-lg font-medium text-[#1A1D1E]">客户成交</h2>
-        </div>
-
-        <div class="bg-[#F6F6F6] p-0.5 rounded-md flex mb-3">
-          <van-button
-            v-for="(name, i) in ['客户消费', '开卡充值']"
-            :key="i"
-            @click="activeSegment = i"
-            class="!flex-1 !h-auto !py-1 !text-sm !rounded transition-all !border-none"
-            :class="activeSegment === i ? '!bg-white shadow-sm font-medium !text-[#1A1D1E]' : '!bg-transparent !text-[#414243]'"
-          >
-            {{ name }}
-          </van-button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <div
-            v-for="(item, index) in analysisData"
-            :key="index"
-            class="p-2 rounded-md border-[0.5px] border-solid"
-            :class="index === 0 ? 'bg-[#F8F5FF] border-[#8459FF]' : 'bg-[#FAFAFA] border-transparent'"
-          >
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-sm text-[#414243]">{{ item.label }}</span>
-              <van-icon name="question-o" class="text-[#BCBEC0] text-xs" />
-            </div>
-            <div class="text-xl font-medium text-[#1A1D1E] mb-2">{{ item.value }}</div>
-            <div class="flex items-center gap-1 text-xs text-[#8A8C8E]">
-              较前7日
-              <span :class="item.up ? 'text-[#12A84F]' : 'text-[#FF344D]'">
-                <van-icon name="down" :class="item.up ? 'rotate-180' : ''" /> {{ item.trend }}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex gap-2 mb-4">
-          <van-button class="!h-auto !px-4 !py-1.5 !text-sm !rounded !bg-[#F2EEFF] !text-[#8459FF] !border-[0.5px] !border-solid !border-[#8459FF]">
-            成交金额
-          </van-button>
-          <van-button class="!h-auto !px-4 !py-1.5 !text-sm !rounded !bg-[#F6F8FA] !text-[#1A1D1E] !border-none">是否首次</van-button>
-        </div>
-        <div ref="lineChartRef" class="w-full h-52"></div>
-      </section>
-
-      <!-- Distribution Charts -->
-      <section class="flex flex-col gap-3">
-        <!-- Customer Source Channel -->
-        <div class="bg-white rounded-lg p-3">
-          <div class="flex items-center gap-1 mb-4">
-            <h2 class="text-lg font-medium text-[#1A1D1E]">客户来源渠道占比</h2>
-            <van-icon name="question-o" class="text-[#BCBEC0] text-sm" />
-          </div>
-          <div ref="donutChart1Ref" class="w-full h-52"></div>
-        </div>
-
-        <!-- Customer Type Share -->
-        <div class="bg-white rounded-lg p-3">
-          <div class="flex items-center gap-1 mb-4">
-            <h2 class="text-lg font-medium text-[#1A1D1E]">成交客户类型占比</h2>
-            <van-icon name="question-o" class="text-[#BCBEC0] text-sm" />
-          </div>
-          <div ref="donutChart2Ref" class="w-full h-52"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-</template>
 
 <style scoped>
 .no-scrollbar::-webkit-scrollbar {

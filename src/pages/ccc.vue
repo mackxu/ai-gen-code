@@ -1,79 +1,3 @@
-<script setup lang="ts">
-import { ref } from 'vue'
-
-// Mock data for the checkout page
-const customer = ref({
-  name: '张晓嘉',
-  phone: '18740875382',
-  technicians: ['王风', '李隼', '王佳', '刘迪迪']
-})
-
-const consumptionItems = ref([
-  {
-    id: 1,
-    name: '总监洗剪吹',
-    type: '次卡',
-    price: 1920.00,
-    originalPrice: 2400.00,
-    quantity: 1,
-    cardOption: '3张卡项可选',
-    sales: '赵娴；隗骏；金洪；孙苹茹；赵…',
-    image: 'https://www.figma.com/api/mcp/asset/ecef197a-059f-4f82-86a9-f3478698460c'
-  },
-  {
-    id: 2,
-    name: '服务9折卡',
-    type: '折扣卡',
-    price: 699.00,
-    originalPrice: 699.00,
-    quantity: 1,
-    cardOption: '卡项名称',
-    sales: '请选择销售',
-    image: 'https://www.figma.com/api/mcp/asset/a1b0a693-1f0d-444b-8c74-234fa6efbb79'
-  }
-])
-
-const giftItems = ref([
-  {
-    id: 3,
-    name: '剃须服务',
-    type: '基础版',
-    quantity: 1,
-    validity: '请选择',
-    image: 'https://www.figma.com/api/mcp/asset/3d270645-d6a5-497c-9518-654b4a02c52c'
-  }
-])
-
-const orderNote = ref('')
-
-const totalAmount = 2619.00
-const totalDiscount = 480.00
-
-const onAddService = () => {
-  console.log('Add service')
-}
-
-const onAddGift = () => {
-  console.log('Add gift')
-}
-
-const onDeleteItem = (id: number) => {
-  console.log('Delete item', id)
-}
-
-const onArrears = () => {
-  console.log('Arrears')
-}
-
-const onPending = () => {
-  console.log('Pending')
-}
-
-const onCollect = () => {
-  console.log('Collect')
-}
-</script>
-
 <template>
   <div class="min-h-screen bg-[#f6f6f6] pb-32">
     <!-- Header Background Gradient -->
@@ -254,6 +178,82 @@ const onCollect = () => {
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// Mock data for the checkout page
+const customer = ref({
+  name: '张晓嘉',
+  phone: '18740875382',
+  technicians: ['王风', '李隼', '王佳', '刘迪迪']
+})
+
+const consumptionItems = ref([
+  {
+    id: 1,
+    name: '总监洗剪吹',
+    type: '次卡',
+    price: 1920.00,
+    originalPrice: 2400.00,
+    quantity: 1,
+    cardOption: '3张卡项可选',
+    sales: '赵娴；隗骏；金洪；孙苹茹；赵…',
+    image: 'https://www.figma.com/api/mcp/asset/ecef197a-059f-4f82-86a9-f3478698460c'
+  },
+  {
+    id: 2,
+    name: '服务9折卡',
+    type: '折扣卡',
+    price: 699.00,
+    originalPrice: 699.00,
+    quantity: 1,
+    cardOption: '卡项名称',
+    sales: '请选择销售',
+    image: 'https://www.figma.com/api/mcp/asset/a1b0a693-1f0d-444b-8c74-234fa6efbb79'
+  }
+])
+
+const giftItems = ref([
+  {
+    id: 3,
+    name: '剃须服务',
+    type: '基础版',
+    quantity: 1,
+    validity: '请选择',
+    image: 'https://www.figma.com/api/mcp/asset/3d270645-d6a5-497c-9518-654b4a02c52c'
+  }
+])
+
+const orderNote = ref('')
+
+const totalAmount = 2619.00
+const totalDiscount = 480.00
+
+const onAddService = () => {
+  console.log('Add service')
+}
+
+const onAddGift = () => {
+  console.log('Add gift')
+}
+
+const onDeleteItem = (id: number) => {
+  console.log('Delete item', id)
+}
+
+const onArrears = () => {
+  console.log('Arrears')
+}
+
+const onPending = () => {
+  console.log('Pending')
+}
+
+const onCollect = () => {
+  console.log('Collect')
+}
+</script>
 
 <style scoped>
 /* Custom stepper styles to match design */

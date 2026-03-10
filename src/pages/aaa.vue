@@ -1,83 +1,3 @@
-<script setup lang="ts">
-import { ref } from 'vue';
-
-const searchValue = ref('');
-const activeCategory = ref(1);
-
-const categories = [
-  { text: '全部' },
-  { text: '常用服务', badge: 3 },
-  { text: '新品' },
-  { text: '热卖' },
-  { text: '养发' },
-  { text: '护发', badge: 2 },
-  { text: '护理头皮' },
-  { text: '精油' },
-];
-
-const products = [
-  {
-    id: 1,
-    title: '水肌美玻尿酸补水保湿…',
-    desc: '常规型',
-    price: '29.90',
-    image: 'https://www.figma.com/api/mcp/asset/16680259-b8c1-46d4-831e-5a28f22c1de5',
-    type: 'add',
-  },
-  {
-    id: 2,
-    title: '女士一次性造型',
-    desc: '常规型',
-    price: '59.90-129.90',
-    image: 'https://www.figma.com/api/mcp/asset/2295f429-8a8f-44b9-9ac2-0112273e11ac',
-    type: 'spec',
-  },
-  {
-    id: 3,
-    title: '精品男士脸部护肤',
-    desc: '常规型',
-    price: '49.90-128.90',
-    image: 'https://www.figma.com/api/mcp/asset/b4bd19b3-b1fc-4d78-b3b9-52f887d5e136',
-    type: 'spec',
-    badge: 2,
-  },
-  {
-    id: 4,
-    title: '洗发、自助吹发',
-    desc: '常规型',
-    price: '39.00',
-    image: 'https://www.figma.com/api/mcp/asset/1a351994-8e6d-4da8-912a-0325d25ca351',
-    type: 'stepper',
-    count: 1,
-  },
-  {
-    id: 5,
-    title: '头发精品护理',
-    desc: '常规型',
-    price: '99.00',
-    image: 'https://www.figma.com/api/mcp/asset/45f4d5db-c245-430e-816a-1ad760b0dc89',
-    type: 'add',
-  },
-  {
-    id: 6,
-    title: '男士头皮按摩',
-    desc: '常规型',
-    price: '49.00-99.00',
-    image: 'https://www.figma.com/api/mcp/asset/ee5ff1c0-43c4-4917-8c7e-81c2046e96f2',
-    type: 'spec',
-  },
-  {
-    id: 7,
-    title: '总监洗剪吹',
-    desc: '常规型',
-    price: '149.00',
-    image: 'https://www.figma.com/api/mcp/asset/05b2a979-6aa5-4b8f-b82d-712037f51bde',
-    type: 'stepper',
-    count: 1,
-  },
-];
-</script>
-
 <template>
   <div class="flex flex-col h-screen bg-white">
     <!-- Header Search Bar -->
@@ -198,6 +118,86 @@ const products = [
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+
+const searchValue = ref('');
+const activeCategory = ref(1);
+
+const categories = [
+  { text: '全部' },
+  { text: '常用服务', badge: 3 },
+  { text: '新品' },
+  { text: '热卖' },
+  { text: '养发' },
+  { text: '护发', badge: 2 },
+  { text: '护理头皮' },
+  { text: '精油' },
+];
+
+const products = [
+  {
+    id: 1,
+    title: '水肌美玻尿酸补水保湿…',
+    desc: '常规型',
+    price: '29.90',
+    image: 'https://www.figma.com/api/mcp/asset/16680259-b8c1-46d4-831e-5a28f22c1de5',
+    type: 'add',
+  },
+  {
+    id: 2,
+    title: '女士一次性造型',
+    desc: '常规型',
+    price: '59.90-129.90',
+    image: 'https://www.figma.com/api/mcp/asset/2295f429-8a8f-44b9-9ac2-0112273e11ac',
+    type: 'spec',
+  },
+  {
+    id: 3,
+    title: '精品男士脸部护肤',
+    desc: '常规型',
+    price: '49.90-128.90',
+    image: 'https://www.figma.com/api/mcp/asset/b4bd19b3-b1fc-4d78-b3b9-52f887d5e136',
+    type: 'spec',
+    badge: 2,
+  },
+  {
+    id: 4,
+    title: '洗发、自助吹发',
+    desc: '常规型',
+    price: '39.00',
+    image: 'https://www.figma.com/api/mcp/asset/1a351994-8e6d-4da8-912a-0325d25ca351',
+    type: 'stepper',
+    count: 1,
+  },
+  {
+    id: 5,
+    title: '头发精品护理',
+    desc: '常规型',
+    price: '99.00',
+    image: 'https://www.figma.com/api/mcp/asset/45f4d5db-c245-430e-816a-1ad760b0dc89',
+    type: 'add',
+  },
+  {
+    id: 6,
+    title: '男士头皮按摩',
+    desc: '常规型',
+    price: '49.00-99.00',
+    image: 'https://www.figma.com/api/mcp/asset/ee5ff1c0-43c4-4917-8c7e-81c2046e96f2',
+    type: 'spec',
+  },
+  {
+    id: 7,
+    title: '总监洗剪吹',
+    desc: '常规型',
+    price: '149.00',
+    image: 'https://www.figma.com/api/mcp/asset/05b2a979-6aa5-4b8f-b82d-712037f51bde',
+    type: 'stepper',
+    count: 1,
+  },
+];
+</script>
 
 <style scoped>
 /* Mobile scroll behavior */
